@@ -10,7 +10,7 @@ import { authClient } from "@/lib/auth-client";
 
 export const queryClient = new QueryClient();
 
-const trpcClient = createTRPCClient<AppRouter>({
+export const trpcClient = createTRPCClient<AppRouter>({
   links: [
     httpBatchLink({
       url: `${env.EXPO_PUBLIC_SERVER_URL}/trpc`,
@@ -18,11 +18,11 @@ const trpcClient = createTRPCClient<AppRouter>({
         Platform.OS !== "web"
           ? undefined
           : function (url, options) {
-              return fetch(url, {
-                ...options,
-                credentials: "include",
-              });
-            },
+            return fetch(url, {
+              ...options,
+              credentials: "include",
+            });
+          },
       headers() {
         if (Platform.OS === "web") {
           return {};

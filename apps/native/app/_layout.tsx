@@ -10,6 +10,7 @@ import { setAndroidNavigationBar } from "@/lib/android-navigation-bar";
 import { NAV_THEME } from "@/lib/constants";
 import { useColorScheme } from "@/lib/use-color-scheme";
 import { queryClient } from "@/utils/trpc";
+import { ChatProvider } from "@/lib/chat/context";
 
 const LIGHT_THEME: Theme = {
   ...DefaultTheme,
@@ -57,10 +58,14 @@ export default function RootLayout() {
         <ThemeProvider value={isDarkColorScheme ? DARK_THEME : LIGHT_THEME}>
           <StatusBar style={isDarkColorScheme ? "light" : "dark"} />
           <GestureHandlerRootView style={styles.container}>
-            <Stack>
-              <Stack.Screen name="(drawer)" options={{ headerShown: false }} />
-              <Stack.Screen name="modal" options={{ title: "Modal", presentation: "modal" }} />
-            </Stack>
+            <ChatProvider>
+              <Stack>
+                <Stack.Screen name="(drawer)" options={{ headerShown: false }} />
+                <Stack.Screen name="modal" options={{ title: "Modal", presentation: "modal" }} />
+                <Stack.Screen name="chat" options={{ headerShown: false }} />
+                <Stack.Screen name="new-chat" options={{ headerShown: false }} />
+              </Stack>
+            </ChatProvider>
           </GestureHandlerRootView>
         </ThemeProvider>
       </QueryClientProvider>

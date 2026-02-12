@@ -161,6 +161,62 @@ export class NatsClient {
     }
 
     /**
+     * Send an acknowledgment message
+     */
+    async sendAck(recipientId: string, ackMessage: NatsMessage): Promise<void> {
+        if (!this.nc) {
+            throw new Error('Not connected to NATS');
+        }
+
+        const subject = NATS_SUBJECTS.userInbox(recipientId);
+        this.nc.publish(subject, serializeNatsMessage(ackMessage));
+        console.log(`Ack sent to ${recipientId}`);
+    }
+
+    /**
+     * Send a typing indicator
+     */
+    async sendTyping(recipientId: string, typingMessage: NatsMessage): Promise<void> {
+        if (!this.nc) {
+            throw new Error('Not connected to NATS');
+        }
+
+        const subject = NATS_SUBJECTS.userInbox(recipientId);
+        this.nc.publish(subject, serializeNatsMessage(typingMessage));
+    }
+
+    /**
+     * Subscribe to typing indicators from a specific user
+     */
+    async subscribeToTyping(): Promise<Subscription> {
+        if (!this.nc || !this.userId) {
+            throw new Error('Not connected to NATS');
+        }
+
+        const subject = `user.${this.userId}.typing`;
+
+        if (this.subscriptions.has(subject)) {
+            return this.subscriptions.get(subject)!;
+        }
+
+        const sub = this.nc.subscribe(subject);
+        this.subscriptions.set(subject, sub);
+
+        (async () => {
+            try {
+                for await (const msg of sub) {
+                    await this.handleIncomingMessage(msg);
+                }
+            } catch (error) {
+                console.error('Error in typing subscription:', error);
+            }
+        })();
+
+        console.log(`Subscribed to typing indicators`);
+        return sub;
+    }
+
+    /**
      * Subscribe to a group chat
      */
     async subscribeToGroup(groupId: string): Promise<Subscription> {

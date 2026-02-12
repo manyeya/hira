@@ -100,6 +100,19 @@ export const TypingPayloadSchema = z.object({
 export type TypingPayload = z.infer<typeof TypingPayloadSchema>;
 
 /**
+ * Full typing indicator message
+ */
+export const TypingMessageSchema = z.object({
+    id: z.string().uuid(),
+    conversationId: z.string(),
+    senderId: z.string(),
+    timestamp: z.number(),
+    type: z.literal('typing'),
+    payload: TypingPayloadSchema,
+});
+export type TypingMessage = z.infer<typeof TypingMessageSchema>;
+
+/**
  * Full message types with payloads
  */
 export const ChatMessageSchema = MessageEnvelopeSchema.extend({
@@ -134,6 +147,7 @@ export const NatsMessageSchema = z.discriminatedUnion('type', [
     AckMessageSchema,
     PresenceMessageSchema,
     KeyExchangeMessageSchema,
+    TypingMessageSchema,
 ]);
 export type NatsMessage = z.infer<typeof NatsMessageSchema>;
 
