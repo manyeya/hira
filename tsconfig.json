@@ -1,0 +1,3 @@
+{
+  "extends": "@ hira/config/tsconfig.base.json"
+}
