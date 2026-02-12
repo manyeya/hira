@@ -13,8 +13,13 @@
   "dependencies": {
     "@ hira/api": "workspace:*",
     "@ hira/env": "workspace:*",
+    "@ hira/nats-shared": "workspace:*",
+    "@ hira/types": "workspace:*",
     "@better-auth/expo": "catalog:",
     "@expo/vector-icons": "^15.0.2",
+    "@nats-io/jetstream": "^3.0.0",
+    "@nats-io/nats-core": "^3.0.0",
+    "@op-engineering/op-sqlite": "^15.2.5",
     "@react-navigation/bottom-tabs": "^7.2.0",
     "@react-navigation/drawer": "^7.1.1",
     "@react-navigation/native": "^7.0.14",
@@ -26,11 +31,15 @@
     "better-auth": "catalog:",
     "dotenv": "catalog:",
     "expo": "^54.0.1",
+    "expo-av": "~16.0.8",
     "expo-constants": "~18.0.8",
     "expo-crypto": "~15.0.6",
+    "expo-file-system": "~18.0.7",
+    "expo-image-picker": "~16.0.6",
     "expo-linking": "~8.0.7",
     "expo-navigation-bar": "~5.0.8",
     "expo-network": "~8.0.7",
+    "expo-notifications": "~0.30.0",
     "expo-router": "~6.0.0",
     "expo-secure-store": "~15.0.6",
     "expo-splash-screen": "~31.0.8",
@@ -46,12 +55,15 @@
     "react-native-screens": "~4.16.0",
     "react-native-web": "^0.21.0",
     "react-native-worklets": "^0.5.1",
+    "uuid": "^11.0.0",
+    "zustand": "^5.0.0",
     "zod": "catalog:"
   },
   "devDependencies": {
     "@ hira/config": "workspace:*",
     "@babel/core": "^7.26.10",
     "@types/react": "~19.1.10",
+    "@types/uuid": "^10.0.0",
     "typescript": "catalog:"
   }
 }

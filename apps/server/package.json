@@ -14,16 +14,27 @@
     "@ hira/auth": "workspace:*",
     "@ hira/db": "workspace:*",
     "@ hira/env": "workspace:*",
+    "@ hira/nats-shared": "workspace:*",
+    "@ hira/types": "workspace:*",
+    "@aws-sdk/client-s3": "^3.700.0",
+    "@aws-sdk/s3-request-presigner": "^3.700.0",
     "@hono/trpc-server": "^0.4.0",
+    "@nats-io/jetstream": "^3.0.0",
+    "@nats-io/kv": "^3.0.0",
+    "@nats-io/transport-node": "^3.0.0",
     "@trpc/server": "catalog:",
     "better-auth": "catalog:",
     "dotenv": "catalog:",
+    "expo-server-sdk": "^3.7.0",
     "hono": "catalog:",
+    "twilio": "^5.3.0",
+    "uuid": "^11.0.0",
     "zod": "catalog:"
   },
   "devDependencies": {
     "@ hira/config": "workspace:*",
     "@types/bun": "catalog:",
+    "@types/uuid": "^10.0.0",
     "tsdown": "^0.16.5",
     "typescript": "catalog:"
   }
